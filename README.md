@@ -1,5 +1,15 @@
 # Sistema Web para Gestión y Programación de Trabajos de Manufactura Aditiva (LMA — FIUBA)
 
+## Miembros del equipo
+
+- [Daiana Micaela Aldrey](https://github.com/Daiana-Aldrey-FIUBA)
+- [Martin Quilis](https://github.com/QuilisMar)
+- [Gonzalo Agustín Olmos](https://github.com/gonzalo912)
+- [Camila Nahir Renaudier](https://github.com/Renaudier-Camila)
+- [Felipe Martín Santellán](https://github.com/FS-Grimm)
+
+## Resumen
+
 Sistema de gestión de solicitudes de impresión 3D desarrollado por el equipo **Rust Enjoyers** para el **Laboratorio de Manufactura Aditiva (LMA)** de la Facultad de Ingeniería de la Universidad de Buenos Aires (FIUBA), adecuado para su despliegue en la infraestructura institucional operada por **SSTIC**.
 
 Permite registrar solicitudes públicas de impresión con modelos 3D (`.stl` / `.obj`), validarlos geométricamente, laminar automáticamente el G-code con **PrusaSlicer**, planificar y gestionar la agenda de impresoras del laboratorio, despachar notificaciones institucionales por correo electrónico (`lab.ma@fi.uba.ar`) mediante una cola transaccional en **PostgreSQL**, y consultar estadísticas operativas.
