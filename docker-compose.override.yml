@@ -1,0 +1,82 @@
+services:
+  frontend:
+    image: proyecto-lma-frontend:dev
+    build:
+      context: .
+      dockerfile: Dockerfile.frontend
+    ports:
+      - "${APP_PORT:-8080}:8080"
+    volumes:
+      - ./frontend/nginx.dev.conf:/etc/nginx/conf.d/default.conf:ro
+    networks: !reset
+      - default
+
+  app:
+    image: proyecto-lma:dev
+    build:
+      context: .
+      dockerfile: Dockerfile.backend
+    depends_on:
+      postgres:
+        condition: service_healthy
+      mailhog:
+        condition: service_started
+    environment:
+      PUBLIC_URL: ${PUBLIC_URL:-http://localhost:8080}
+      DATABASE_URL: postgres://lma:lma_dev_password@postgres:5432/lma
+      FILES_DIR: /app/data/files
+      ADMIN_USERNAME: ${ADMIN_USERNAME:-LMAFIUBA}
+      ADMIN_EMAIL: ${ADMIN_EMAIL:-lab.ma@fi.uba.ar}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:?Definí ADMIN_PASSWORD en .env}
+      ADMIN_PASSWORD_FILE: ""
+      SESSION_HOURS: ${SESSION_HOURS:-8}
+      COOKIE_SECURE: ${COOKIE_SECURE:-false}
+      MAX_UPLOAD_BYTES: ${MAX_UPLOAD_BYTES:-52428800}
+      SMTP_HOST: ${SMTP_HOST:-mailhog}
+      SMTP_PORT: ${SMTP_PORT:-1025}
+      SMTP_USER: ${SMTP_USER:-}
+      SMTP_PASSWORD: ${SMTP_PASSWORD:-}
+      SMTP_PASSWORD_FILE: ""
+      SMTP_TLS: ${SMTP_TLS:-none}
+    secrets: !reset []
+    volumes: !reset
+      - lma-dev-data:/app/data
+    networks: !reset
+      - default
+
+  postgres:
+    image: postgres:16-alpine
+    command: ["postgres", "-c", "max_connections=300"]
+    environment:
+      POSTGRES_DB: lma
+      POSTGRES_USER: lma
+      POSTGRES_PASSWORD: lma_dev_password
+    volumes:
+      - lma-pg-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U lma -d lma"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+    ports:
+      - "127.0.0.1:${POSTGRES_PORT:-5434}:5432"
+    networks:
+      - default
+
+  mailhog:
+    image: mailhog/mailhog:v1.0.1
+    ports:
+      - "${MAILHOG_SMTP_PORT:-1025}:1025"
+      - "${MAILHOG_UI_PORT:-8025}:8025"
+    networks:
+      - default
+
+secrets: !reset {}
+
+volumes:
+  lma-dev-data:
+  lma-pg-data:
+
+networks:
+  default:

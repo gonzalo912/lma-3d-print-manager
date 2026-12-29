@@ -1,0 +1,1 @@
+CREATE UNIQUE INDEX one_file_per_print_request ON print_files (print_request_id);

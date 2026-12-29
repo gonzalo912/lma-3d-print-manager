@@ -1,0 +1,32 @@
+[package]
+name = "proyecto-lma"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+chrono = { version = "0.4.45", features = ["clock"] }
+
+# Acceso a PostgreSQL mediante SQLx y ejecución de migraciones.
+sqlx = { version = "0.9", default-features = false, features = ["runtime-tokio", "postgres", "migrate", "macros"] }
+
+# Entorno asíncrono, usado ÚNICAMENTE para ejecutar las consultas de sqlx.
+tokio = { version = "1", features = ["rt-multi-thread"] }
+
+stl_io = "0.10"
+# Envío de correos por SMTP (cliente síncrono sin runtime async propio).
+lettre = { version = "0.11", default-features = false, features = ["smtp-transport", "builder", "rustls-tls", "hostname"] }
+# Hash de contraseñas (algoritmo Argon2). Es lo único de criptografía que no hacemos a mano:
+# implementarlo nosotros sería inseguro. Solo activamos lo necesario:
+# - password-hash: generar y verificar hashes en formato texto ("$argon2id$...")
+# - rand + std: que argon2 genere la sal con el generador aleatorio del sistema operativo
+argon2 = { version = "0.5", default-features = false, features = ["password-hash", "rand", "std"] }
+uuid = { version = "1.29.3", features = ["v4"] }
+# Captura de SIGTERM/SIGINT para cerrar el servidor ordenadamente. Docker Swarm envía SIGTERM
+# al detener una tarea; sin esto el proceso muere con conexiones y transferencias a medias.
+ctrlc = { version = "3", features = ["termination"] }
+# Servidor HTTP/1.1 síncrono ligero para recibir conexiones detrás del proxy reverso.
+tiny_http = "0.12"
+
+# Argon2 es lento a propósito; sin optimizar, los tests y el login en desarrollo tardan mucho más.
+[profile.dev.package.argon2]
+opt-level = 3

@@ -1,0 +1,83 @@
+
+services:
+  frontend:
+    image: ${LMA_FRONTEND_IMAGE:-registry.fi.uba.ar/lma/proyecto-lma-frontend:0.1.0}
+    networks:
+      - traefik-public
+    deploy:
+      replicas: 1
+      update_config:
+        parallelism: 1
+        order: stop-first
+        failure_action: rollback
+      restart_policy:
+        condition: on-failure
+        delay: 5s
+    labels:
+      - traefik.enable=true
+      - traefik.docker.network=traefik-public
+      - traefik.http.routers.lma-frontend.rule=Host(`${LMA_DOMAIN:-lma.fi.uba.ar}`)
+      - traefik.http.routers.lma-frontend.entrypoints=websecure
+      - traefik.http.routers.lma-frontend.tls=true
+      - traefik.http.services.lma-frontend.loadbalancer.server.port=8080
+
+  app:
+    image: ${LMA_IMAGE:-registry.fi.uba.ar/lma/proyecto-lma:0.1.0}
+    environment:
+      HOST: "0.0.0.0"
+      PORT: "8080"
+      TZ: America/Argentina/Buenos_Aires
+      PUBLIC_URL: ${PUBLIC_URL:-}
+      CORS_ALLOWED_ORIGIN: ${CORS_ALLOWED_ORIGIN:-}
+      DATABASE_URL: ${DATABASE_URL:-}
+      FILES_DIR: /app/data/files
+      SLICER_PROGRAM: prusa-slicer
+      SLICER_PROFILE: /app/slicer/config.ini
+      ADMIN_USERNAME: ${ADMIN_USERNAME:-LMAFIUBA}
+      ADMIN_EMAIL: ${ADMIN_EMAIL:-lab.ma@fi.uba.ar}
+      ADMIN_PASSWORD_FILE: /run/secrets/lma_admin_password
+      SESSION_HOURS: ${SESSION_HOURS:-8}
+      COOKIE_SECURE: ${COOKIE_SECURE:-true}
+      MAX_UPLOAD_BYTES: ${MAX_UPLOAD_BYTES:-52428800}
+      SMTP_HOST: ${SMTP_HOST:-}
+      SMTP_PORT: ${SMTP_PORT:-587}
+      SMTP_USER: ${SMTP_USER:-}
+      SMTP_PASSWORD_FILE: /run/secrets/lma_smtp_password
+      SMTP_FROM: ${SMTP_FROM:-lab.ma@fi.uba.ar}
+      SMTP_TLS: ${SMTP_TLS:-starttls}
+    secrets:
+      - lma_admin_password
+      - lma_smtp_password
+    volumes:
+      - lma-files:/app/data/files
+    networks:
+      - traefik-public
+    deploy:
+      replicas: 1
+      update_config:
+        parallelism: 1
+        order: stop-first
+        failure_action: rollback
+      restart_policy:
+        condition: on-failure
+        delay: 5s
+    labels:
+      - traefik.enable=true
+      - traefik.docker.network=traefik-public
+      - traefik.http.routers.lma-api.rule=Host(`${LMA_DOMAIN:-lma.fi.uba.ar}`) && PathPrefix(`/api`)
+      - traefik.http.routers.lma-api.entrypoints=websecure
+      - traefik.http.routers.lma-api.tls=true
+      - traefik.http.services.lma-api.loadbalancer.server.port=8080
+
+secrets:
+  lma_admin_password:
+    external: true
+  lma_smtp_password:
+    external: true
+
+networks:
+  traefik-public:
+    external: true
+
+volumes:
+  lma-files:

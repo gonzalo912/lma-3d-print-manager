@@ -1,0 +1,17 @@
+target/
+.git/
+.github/
+.env
+.env.*
+!.env.example
+frontend/target/
+frontend/dist/
+**/*.db*
+data/
+demo-lma/
+informes/
+docs/
+scripts/
+ejemplos/
+*.pptx
+*.key

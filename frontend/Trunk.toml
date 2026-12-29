@@ -1,0 +1,10 @@
+# Configuración de Trunk, la herramienta que compila el frontend para el navegador.
+
+[serve]
+# Puerto de la página durante el desarrollo (el backend usa el 8080).
+port = 3000
+
+# Todo lo que empiece con /api/ se reenvía al backend.
+# Así la página y la API parecen estar en el mismo servidor y el navegador no pone trabas.
+[[proxy]]
+backend = "http://localhost:8080/api/"

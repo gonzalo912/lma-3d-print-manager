@@ -1,0 +1,130 @@
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* Grilla del cronograma: 80px por hora */
+.timeline-hour-slot {
+  height: 80px;
+  box-sizing: border-box;
+}
+
+.timeline-half-slot {
+  height: 40px;
+  box-sizing: border-box;
+}
+
+/* Línea de tiempo real */
+.time-indicator-line {
+  transition: top 0.3s ease-in-out;
+}
+
+/* Efectos y drag-and-drop */
+.job-card {
+  transition: transform 0.15s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.15s ease;
+}
+
+.job-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.12), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+}
+
+.job-card:active {
+  cursor: grabbing;
+  opacity: 0.85;
+}
+
+.fiuba-logo-text {
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
+@keyframes slideInRight {
+  from {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+.toast-anim {
+  animation: slideInRight 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Resaltado de slot durante arrastre */
+.slot-drag-target {
+  background-color: rgba(2, 136, 209, 0.08) !important;
+  outline: 2px dashed #0288d1;
+  outline-offset: -2px;
+}
+
+/* Pestañas del Panel del Laboratorio */
+.staff-tabs {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+}
+
+/* Ancho completo para el panel del laboratorio con la agenda */
+main.staff {
+  max-width: 100% !important;
+  width: 100%;
+}
+
+.button-tab {
+  cursor: pointer;
+  border: 1px solid #dde3e8;
+  padding: 0.6rem 1.2rem;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  transition: all 0.15s ease;
+}
+
+.button-tab.active {
+  background: #1f9bd7;
+  color: white;
+  border-color: #1f9bd7;
+}
+
+/* Turno sugerido por la agenda, todavía sin confirmar: rayado y con borde punteado */
+.entry-suggested {
+  background: repeating-linear-gradient(135deg, rgba(31, 155, 215, 0.12) 0 6px, #ffffff 6px 12px);
+}
+
+/* Botón chico para confirmar una sugerencia desde la tarjeta */
+.entry-confirm {
+  padding: 0 0.45rem;
+  border: 1px solid #1f9bd7;
+  border-radius: 4px;
+  background: #ffffff;
+  color: #137bb0;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1.5;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.entry-confirm:hover { background: #e6f4fb; }
+.entry-confirm:focus-visible { outline: 2px solid #1f9bd7; outline-offset: 1px; }
+
+/* Muestras de color de la leyenda de turnos */
+.legend-swatch {
+  display: inline-block;
+  width: 18px;
+  height: 12px;
+  border-radius: 3px;
+}

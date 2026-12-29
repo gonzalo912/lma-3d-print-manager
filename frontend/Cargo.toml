@@ -1,0 +1,17 @@
+[package]
+name = "lma-frontend"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+# Framework de la interfaz. "csr" = la página se arma en el navegador (client-side rendering).
+leptos = { version = "0.8", features = ["csr"] }
+
+# Cliente HTTP para comunicarse con la API detrás del proxy reverso (en WASM envuelve fetch).
+reqwest = { version = "0.12", default-features = false, features = ["multipart"] }
+
+# Acceso a las funciones del navegador para formularios, archivos y sesión local.
+web-sys = { version = "0.3", features = ["Window", "HtmlInputElement", "FileList", "File", "Blob", "Location", "Storage"] }
+wasm-bindgen = "0.2"
+wasm-bindgen-futures = "0.4"
+js-sys = "0.3.106"
